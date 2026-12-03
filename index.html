@@ -4191,7 +4191,7 @@
 "<\/script><\/body><\/html>"
 ]
 </script><template id="group-presenter">
-<video controls playsinline preload="metadata" aria-label="Group introduction, A1, A2, A3, A4, B1 and individual reflections by Zhanyi Ruan, Yue Yu and Xinyao Li" poster="media/91265fce01aa6647.jpeg" src="media/group-presentation.mp4"></video>
+<video controls playsinline preload="metadata" aria-label="Group introduction, A1, A2, A3, A4, B1 and individual reflections by Zhanyi Ruan, Yue Yu and Xinyao Li" poster="media/91265fce01aa6647.jpeg" src="media/group-presentation.mp4?v=a3-tight-1"></video>
 </template><template id="recording-layout">
 <style>
 .speakerBay{display:none}
@@ -4352,7 +4352,7 @@ function prepareChapter(index,k,offset){
  document.body.append(element);
  return staged;
 }
-const presenterStarts={"A1":[0,17.36,37.12,74.16,127.92,155.6],"A2": [198.56, 270.48, 320.64], "A3": [383.12, 410.68, 457.12, 504.32, null], "A4": [547.96, 604.12, 632.72, 655.28, 673.76], "B1": [717.12, 778.96, 803.4, 877.88], "B2": [947.72, 975.8, 1011.52, 1046.64], "B2Yue": [1082.4, 1098.68, 1122.8, 1174.36], "B2Xinyao": [1216.52, 1241.32, 1271.08, 1299.72, 1328.56, 1350.84]};
+const presenterStarts={"A1": [0, 17.36, 37.12, 74.16, 127.92, 155.6], "A2": [198.56, 270.48, 320.64], "A3": [383.12, 407.36, 450.28, 494.04, null], "A4": [533.88, 590.04, 618.64, 641.2, 659.68], "B1": [703.04, 764.88, 789.32, 863.8], "B2": [933.64, 961.72, 997.44, 1032.56], "B2Yue": [1068.32, 1084.6, 1108.72, 1160.28], "B2Xinyao": [1202.44, 1227.24, 1257.0, 1285.64, 1314.48, 1336.76]};
 const rail=document.getElementById('presenterRail');
 const speakerVideo=document.importNode(document.querySelector('#group-presenter').content.firstElementChild,true);
 rail.insertBefore(speakerVideo,document.getElementById('presenterCaptions'));
