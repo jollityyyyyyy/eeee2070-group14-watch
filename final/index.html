@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group 14 · Final video presentation</title>
+<style>
+* { box-sizing: border-box }
+html { color-scheme: dark; background: #171618; color: #faf6ee; font: 16px system-ui,sans-serif }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center }
+main { width: min(96vw, 1510px, max(70vw, calc((100svh - 7rem)*16/9))); padding: 1.2rem 0 }
+header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .85rem }
+h1 { margin: 0; font: 500 clamp(1.25rem, 2.1vw, 2rem) Georgia, serif }
+.details, footer { font-size: .9rem; color: #c6bfba }
+.player { position: relative; overflow: hidden; border-radius: 6px; background: #050505 }
+video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
+button { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); border: 1px solid #ffffff9c; border-radius: 50%; width: 4.4rem; height: 4.4rem; background: #171618ed; color: white; font: 1.65rem Arial,sans-serif; cursor: pointer; padding-left: .45rem }
+button:hover, button:focus-visible { background: #342b29 }
+footer { margin-top: .8rem; text-align: right }
+a { color: inherit; text-underline-offset: .22em }
+@media(max-width:680px) { main { width: 100%; padding: .85rem } header { display: grid } }
+</style>
+</head>
+<body><main>
+<header><h1>Pulse Oximeter Design and Evaluation</h1><span class="details">EEEE2070 · Group 14</span></header>
+<div class="player">
+<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Final group video presentation">
+<source src="https://github.com/jollityyyyyyy/eeee2070-group14-watch/releases/download/final-presentation-v1/EEEE2070_Group14_Final_Presentation.mp4" type="video/mp4">
+</video>
+<button type="button" hidden aria-label="Play presentation">▶</button>
+</div>
+<footer><a href="https://github.com/jollityyyyyyy/eeee2070-group14-watch/releases/download/final-presentation-v1/EEEE2070_Group14_Final_Presentation.mp4">Download MP4</a></footer>
+</main><script>
+const video = document.querySelector('video');
+const playButton = document.querySelector('button');
+playButton.hidden = false;
+playButton.addEventListener('click', () => video.play().catch(() => { playButton.hidden = true; }));
+video.addEventListener('playing', () => { playButton.hidden = true; });
+video.addEventListener('ended', () => { playButton.hidden = false; });
+</script></body></html>
