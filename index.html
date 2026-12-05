@@ -4373,7 +4373,7 @@
 "<\/script><\/body><\/html>"
 ]
 </script><template id="group-presenter">
-<video controls playsinline preload="metadata" aria-label="Group introduction, A1, A2, A3, A4, B1 and individual reflections by Zhanyi Ruan, Yue Yu and Xinyao Li" poster="media/91265fce01aa6647.jpeg" src="media/group-presentation.mp4?v=a4-b2-tight-1"></video>
+<video controls playsinline preload="metadata" aria-label="Group introduction, A1, A2, A3, A4, B1 and individual reflections by Zhanyi Ruan, Yue Yu, Xinyao Li and Haiyang Zhang" poster="media/91265fce01aa6647.jpeg" src="media/group-presentation.mp4?v=haiyang-complete-1"></video>
 </template><template id="recording-layout">
 <style>
 .speakerBay{display:none}
@@ -4534,7 +4534,7 @@ function prepareChapter(index,k,offset){
  document.body.append(element);
  return staged;
 }
-const presenterStarts={"A1": [0.0, 17.36, 37.12, 74.16, 127.92, 155.6], "A2": [198.56, 270.48, 320.64], "A3": [383.12, 407.36, 450.28, 494.04, null], "A4": [533.88, 589.72, 617.44, 639.36, 657.04], "B1": [699.84, 761.68, 786.12, 860.6], "B2": [930.44, 957.88, 993.2, 1027.28], "B2Yue": [1062.56, 1078.84, 1102.96, 1154.52], "B2Xinyao": [1196.68, 1221.48, 1251.24, 1279.88, 1308.72, 1331.0]};
+const presenterStarts={"A1": [0.0, 17.36, 37.12, 74.16, 127.92, 155.6], "A2": [198.56, 270.48, 320.64], "A3": [383.12, 407.36, 450.28, 494.04, 533.88], "A4": [574.56, 630.4, 658.12, 680.04, 697.72], "B1": [740.52, 798.4, 820.08, 894.56], "B2": [964.4, 991.84, 1027.16, 1061.24], "B2Yue": [1096.52, 1112.8, 1136.92, 1188.48], "B2Xinyao": [1230.64, 1255.44, 1285.2, 1313.84, 1342.68, 1364.96], "B2Haiyang": [1380.64, 1419.8, 1456.0, 1482.6]};
 const rail=document.getElementById('presenterRail');
 const speakerVideo=document.importNode(document.querySelector('#group-presenter').content.firstElementChild,true);
 rail.insertBefore(speakerVideo,document.getElementById('presenterCaptions'));
@@ -4549,11 +4549,10 @@ function syncPresenter(index){
  const key=blocks[active].dataset.key,doc=frame.contentDocument;
  const local=index-lengths.slice(0,active).reduce((sum,n)=>sum+n,0);
  const cue=presenterStarts[key]?.[local];
- const summary=key==='A3' && local===4;
  const stayedOnPage=railDoc===doc && index===current;
  const chapterChanged=railDoc!==doc;
  const wasAvailable=railAvailable;
- railAvailable=key==='A1'||Number.isFinite(cue)||summary;
+ railAvailable=Number.isFinite(cue);
  if(chapterChanged){
   railWatcher?.disconnect();railDoc=doc;
   railWatcher=new MutationObserver(railVisibility);
@@ -4564,11 +4563,6 @@ function syncPresenter(index){
  railVisibility();
  if(!railAvailable){speakerVideo.pause();return}
  if(stayedOnPage)return;
- if(summary){
-  // No separate narration was supplied for the assessment table.
-  if(speakerVideo.paused)speakerVideo.currentTime=presenterStarts.A4[0]-0.04;
-  return;
- }
  if(Number.isFinite(cue)){
   const nextTime=Object.values(presenterStarts).flat().find(t=>Number.isFinite(t)&&t>cue)??Infinity;
   if(speakerVideo.paused||!wasAvailable||chapterChanged&&(speakerVideo.currentTime<cue-.35||speakerVideo.currentTime>=nextTime))speakerVideo.currentTime=cue;
