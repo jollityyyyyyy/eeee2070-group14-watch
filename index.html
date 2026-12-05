@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EEEE2070 · Group 14 · Part A + B1.1–B1.2</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#222227}iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}iframe[inert]{opacity:0;pointer-events:none}</style></head>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#222227}iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}iframe[inert]{opacity:0;pointer-events:none}#playbackMode{position:fixed;z-index:4;transform-origin:0 0;display:flex;align-items:center;padding:3px;background:#302d2f;border:1px solid #77675f;border-radius:7px;font:600 14px/1 Arial,sans-serif}#playbackMode button{appearance:none;font:inherit;color:#eee5df;background:transparent;cursor:pointer;border:0;border-radius:4px;min-width:62px;height:28px}#playbackMode button[aria-pressed=true]{background:#f2cdab;color:#32251f}#playbackMode button:focus-visible{outline:2px solid white;outline-offset:2px}</style></head>
 <body><script type="application/json" class="chapter-source" data-key="A1" data-label="A1 · EDI assessment" data-zh="A1 · EDI 评价" data-pages="6">
 [
 "<!doctype html>\n",
@@ -581,7 +581,7 @@
 " else showPage(requested);\n",
 "}\n",
 "window.partAEnter=()=>renderNarration(cueIndex,true);\n",
-"window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
+"window.setNarrationBeat=renderNarration;window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
 "window.addEventListener('message',event=>{\n",
 " if(event.source===parent && event.data?.type==='part-a-step' && [1,-1].includes(event.data.delta))advanceNarration(event.data.delta);\n",
 "});\n",
@@ -1135,7 +1135,7 @@
 " else showPage(requested);\n",
 "}\n",
 "window.partAEnter=()=>renderNarration(cueIndex,true);\n",
-"window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
+"window.setNarrationBeat=renderNarration;window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
 "window.addEventListener('message',event=>{\n",
 " if(event.source===parent && event.data?.type==='part-a-step' && [1,-1].includes(event.data.delta))advanceNarration(event.data.delta);\n",
 "});\n",
@@ -1608,7 +1608,7 @@
 " c.setAttribute('aria-label',available?`Archived OLED reading: SpO2 ${report.spo2} percent; heart rate ${report.hr} bpm; PI ${report.pi.toFixed(2)} at ${nnTime.toFixed(2)} seconds`:a.pass?'OLED: no fresh eligible estimate':'OLED: unstable signal; SpO2 and heart rate withheld');c.dataset.state=available?'reading':a.pass?'no-estimate':'unstable';c.dataset.time=nnTime.toFixed(2);c.dataset.spo2=available?report.spo2:'';\n",
 "}\n",
 "function inspectNeural(t){nnTime=clip(t,nnStart,nnStart+10);drawNeural();}\n",
-"function demoNeural(t){nnStart=16;$('nnScrub').min=16;$('nnScrub').max=26;inspectNeural(t);}\n",
+"window.focusRecordedPulse=t=>demoNeural(t);function demoNeural(t){nnStart=16;$('nnScrub').min=16;$('nnScrub').max=26;inspectNeural(t);}\n",
 "\n",
 "function startNeuralLoop(){\n",
 " nnPlaying=true;\n",
@@ -1702,7 +1702,7 @@
 " else showPage(requested);\n",
 "}\n",
 "window.partAEnter=()=>renderNarration(cueIndex,true);\n",
-"window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
+"window.setNarrationBeat=renderNarration;window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
 "window.addEventListener('message',event=>{\n",
 " if(event.source===parent && event.data?.type==='part-a-step' && [1,-1].includes(event.data.delta))advanceNarration(event.data.delta);\n",
 "});\n",
@@ -2295,7 +2295,7 @@
 " else showPage(requested);\n",
 "}\n",
 "window.partAEnter=()=>renderNarration(cueIndex,true);\n",
-"window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
+"window.setNarrationBeat=renderNarration;window.partAEnd=()=>renderNarration(partAScenes[page].length-1,true);\n",
 "window.addEventListener('message',event=>{\n",
 " if(event.source===parent && event.data?.type==='part-a-step' && [1,-1].includes(event.data.delta))advanceNarration(event.data.delta);\n",
 "});\n",
@@ -4407,9 +4407,9 @@
 "applyTheme(groupContext.theme);\n",
 "<\/script><\/body><\/html>"
 ]
-</script><template id="group-presenter">
-<video controls playsinline preload="metadata" aria-label="Group introduction, A1, A2, A3, A4, B1 and individual reflections by Zhanyi Ruan, Yue Yu, Xinyao Li and Haiyang Zhang" poster="media/91265fce01aa6647.jpeg" src="media/group-presentation.mp4?v=voice-498db3d21b94"></video>
-</template><template id="recording-layout">
+</script><div id="playbackMode" role="group" aria-label="Slide timing"><button type="button" data-mode="manual" aria-pressed="true" title="Advance slides and animations yourself">Manual</button><button type="button" data-mode="auto" aria-pressed="false" title="Follow the presenter as the video plays">Auto</button></div><template id="group-presenter">
+<video controls playsinline preload="metadata" aria-label="Group introduction, A1, A2, A3, A4, B1 and individual reflections by Zhanyi Ruan, Yue Yu, Xinyao Li and Haiyang Zhang" poster="media/91265fce01aa6647.jpeg" src="media/group-presentation.mp4?v=0f7dd5e31fd4"></video>
+</template><template id="recording-layout"><style>.autoSpeaking{outline:3px solid #a22d2c;outline-offset:3px;animation:autoSpeakingPulse 1.5s ease-in-out infinite!important}@keyframes autoSpeakingPulse{0%,25%,100%{outline-color:#a22d2c}65%{outline-color:transparent}}@media(prefers-reduced-motion:reduce){.autoSpeaking{animation:none!important}}</style>
 <style>
 .speakerBay{display:none}
 /* Only the scoring term moves; the surrounding layout and controls stay still. */
@@ -4594,8 +4594,79 @@ function updateCaption(){
 }
 captions.addEventListener('cuechange',updateCaption);
 for(const event of ['seeked','timeupdate','ended'])speakerVideo.addEventListener(event,updateCaption);
+// Every timestamp is on the uninterrupted presenter recording, in milliseconds.
+// Each entry selects an absolute build, so seeking never has to replay earlier clicks.
+const narrationTimeline=[[[0,0]],[[17360,0],[24550,1],[25470,2],[32290,3]],[[37120,0],[50140,1],[56420,2]],[[74160,0],[102550,1],[106610,2],[123690,3]],[[127920,0],[135680,1],[144780,2]],[[155600,0],[170800,1],[176030,2],[179780,3]],[[198560,0],[225110,1],[257310,2]],[[270480,0],[286470,1],[296220,2],[305630,3]],[[320640,0],[343090,1],[355020,2],[366610,3]],[[383120,0],[392720,1],[398030,2]],[[407360,0],[419790,1],[427920,2]],[[450280,0],[463040,1],[471310,2],[483680,3]],[[494040,0],[506630,1],[513390,2],[522230,3]],[[533880,0],[543930,1],[545330,2],[547220,3],[550120,0],[552600,1],[553650,2],[554680,3],[571640,4]],[[574560,0],[596860,1],[611880,2]],[[630400,0],[640260,1],[646680,2]],[[658120,0],[666050,1],[671510,2],[674760,3]],[[680040,0],[686090,1]],[[697720,0],[708280,1],[719640,2],[722040,3]],[[740520,0,".totalBand"],[745150,1,".reuseFigure"],[760770,2,".allocation"],[763795,3,".sliceKey:nth-child(1)"],[773480,4,".sliceKey:nth-child(2)"],[778720,5,".sliceKey:nth-child(3)"],[779760,6,".sliceKey:nth-child(4)"]],[[798400,0,".ledgerPanel"],[806780,1,".otherItems"]],[[820080,0,"tbody tr:nth-child(1)"],[851200,1,"tbody tr:nth-child(2)"],[860860,2,"tbody tr:nth-child(3)"],[870550,3,"tbody tr:nth-child(4)"]],[[894560,0,"tbody tr:nth-child(1)"],[912320,1,"tbody tr:nth-child(2)"],[929600,2,"tbody tr:nth-child(3)"],[944160,3,"tbody tr:nth-child(4)"]],[[964400,0],[975020,1],[978680,2],[980270,4],[982220,6],[988690,7]],[[991840,0],[1002720,1],[1010310,2],[1017860,3],[1022420,4]],[[1027160,0],[1039920,1],[1043380,2],[1046596,3],[1053660,4]],[[1061240,0],[1064650,1],[1067810,2],[1083500,3]],[[1096520,0,".wheelBlock"],[1101820,1,".hw-contrib-text"],[1109220,2,".hw-photo"]],[[1112800,0,".hw-issues"],[1115320,1,".hw-issues li:first-child"],[1119520,2,".hw-issues li:last-child"],[1124020,3,".hw-flow"],[1132290,4,".hw-method:nth-of-type(2) + .hw-flow"]],[[1136920,0],[1143640,1],[1156920,2],[1159000,3],[1165920,4]],[[1188480,0],[1201520,1],[1222240,2]],[[1230640,0,".breadboard-evidence"],[1244310,1,".evidence-pair"]],[[1255440,0,".block-set"],[1269800,1,".oled-evidence"]],[[1285200,0,".hardware"],[1295740,1,".uart-cases"],[1303220,2,"#tracing-case"]],[[1313840,0,".schedule.parallel"],[1322900,1,".demo-example"],[1333820,2,".team-summary"]],[[1342680,0,"tbody tr:nth-child(1)"],[1349210,1,"tbody tr:nth-child(2)"],[1353830,2,"tbody tr:nth-child(3)"],[1357685,3,"tbody tr:nth-child(4)"]],[[1364960,0,".future-card:first-child"],[1373660,1,".future-card:last-child"]],[[1380640,0,".roleSummary"],[1390080,1,".roleItem:nth-of-type(1)"],[1396960,2,".roleItem:nth-of-type(2)"],[1406150,3,".roleItem:nth-of-type(3)"]],[[1419800,0,".caseRecord"],[1436900,1,".caseDifficulty"],[1442260,2,".caseValue"],[1445840,3,".caseActions"]],[[1456000,0,".teamInsights article:first-child"],[1462990,1,".teamInsights article:last-child"],[1472730,2,".sheetRows"],[1480140,3,".teamCommitment"]],[[1482600,0,".personalLearningGrid article:nth-child(1)"],[1488420,1,".personalLearningGrid article:nth-child(2)"],[1491800,2,".personalLearningGrid article:nth-child(3)"],[1503080,3,".personalLearningGrid article:nth-child(4)"],[1511970,4,".personalPlan"]]];
+const modeBar=document.getElementById('playbackMode');
+const spokenPages=narrationTimeline.length;
+let autoMode=false, requestedPage=null, appliedCue=null, closingTimer=0;
+const narration=speakerVideo.addTextTrack('metadata','Slide and animation cues','en');
+narration.mode='hidden';
+for(let page=0;page<spokenPages;page++){
+ const cues=narrationTimeline[page];
+ for(let i=0;i<cues.length;i++){
+  const end=cues[i+1]?.[0]??narrationTimeline[page+1]?.[0]?.[0]??1530640;
+  narration.addCue(new VTTCue(cues[i][0]/1000,end/1000,page+'-'+i));
+ }
+}
+function clearSpeakingFocus(){
+ frame?.contentDocument.querySelector('.autoSpeaking')?.classList.remove('autoSpeaking');
+}
+function followRecording(){
+ if(!autoMode||speakerVideo.ended||!frame)return;
+ const ms=Math.round(speakerVideo.currentTime*1000);
+ const page=Math.max(0,narrationTimeline.findLastIndex(row=>row[0][0]<=ms));
+ if(current!==page || (staged?.wanted && staged.index!==page)){
+  if(requestedPage!==page){requestedPage=page;openSlide(page)}
+  return;
+ }
+ requestedPage=null;
+ const row=narrationTimeline[page], i=Math.max(0,row.findLastIndex(cue=>cue[0]<=ms));
+ const [time,beat,selector]=row[i], win=frame.contentWindow;
+ const slide=frame.contentDocument.querySelector('#deck > section.on');
+ if(!slide || (appliedCue?.slide===slide && appliedCue.time===time))return;
+ appliedCue={slide,time};clearSpeakingFocus();
+ if(page<19){
+  if(Number(slide.dataset.narrationStep)!==beat)win.setNarrationBeat(beat);
+  if(page===12 && beat===1)win.focusRecordedPulse(22);
+ }else if(page>=23 && page<=26){
+  if(Number(slide.dataset.beat)!==beat)win.applyBeat(beat,!speakerVideo.paused);
+ }else if(page===29)slide.dataset.teamStep=String(beat);
+ else if(page===30){
+  slide.dataset.learnStep=String(beat);
+  if(beat===2)win.animateAllocation();
+ }else if(page===33){
+  if(beat===2)win.expandChallenges();
+  else if(!slide.classList.contains('is-collapsed'))win.playAnimation();
+ }
+ if(selector)slide.querySelector(selector)?.classList.add('autoSpeaking');
+}
+function setMode(automatic){
+ if(automatic===autoMode)return;
+ autoMode=automatic;requestedPage=null;appliedCue=null;clearTimeout(closingTimer);
+ modeBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='auto')===automatic)));
+ if(!automatic){clearSpeakingFocus();return}
+ if(speakerVideo.ended || current>=spokenPages)speakerVideo.currentTime=0;
+ followRecording();
+ speakerVideo.play().catch(()=>{if(autoMode && speakerVideo.paused)speakerVideo.focus()});
+}
+modeBar.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(b)setMode(b.dataset.mode==='auto');
+});
+narration.addEventListener('cuechange',followRecording);
+for(const event of ['playing','timeupdate','seeked'])speakerVideo.addEventListener(event,followRecording);
+function enableManualNavigation(doc){
+ doc.addEventListener('click',e=>{
+  if(autoMode && e.target.closest('#prev,#next,.unifiedChapter,section.on') && !e.target.closest('video,input,button:not(#prev,#next):not(.unifiedChapter),dialog'))setMode(false);
+ },true);
+ doc.addEventListener('keydown',e=>{
+  if(autoMode && ['ArrowLeft','ArrowRight','PageUp','PageDown','Home','End',' '].includes(e.key) && !e.target.closest('input,textarea,select,video,dialog'))setMode(false);
+ },true);
+}
+
 function placeRail(){
  const scale=Math.min(innerWidth/1440,innerHeight/810);
+ Object.assign(modeBar.style,{left:((innerWidth-1440*scale)/2+374*scale)+'px',top:((innerHeight-810*scale)/2+763*scale)+'px',transform:'scale('+scale+')'});
  Object.assign(rail.style,{left:((innerWidth-1440*scale)/2)+'px',top:((innerHeight-810*scale)/2+78*scale)+'px',transform:'scale('+scale+')'});
 }
 placeRail();addEventListener('resize',placeRail);
@@ -4631,7 +4702,7 @@ function syncPresenter(index){
   if(speakerVideo.readyState>=1)holdFinalFrame();else speakerVideo.addEventListener('loadedmetadata',holdFinalFrame,{once:true});
   return;
  }
- if(stayedOnPage)return;
+ if(stayedOnPage||autoMode)return;
  if(Number.isFinite(cue)){
   const nextTime=Object.values(presenterStarts).flat().find(t=>Number.isFinite(t)&&t>cue)??Infinity;
   if(speakerVideo.paused||!wasAvailable||chapterChanged&&(speakerVideo.currentTime<cue-.35||speakerVideo.currentTime>=nextTime))speakerVideo.currentTime=cue;
@@ -4639,11 +4710,13 @@ function syncPresenter(index){
 }
 speakerVideo.addEventListener('ended',()=>{
  const chapter=blocks.findIndex(block=>block.dataset.key==='Refs');
+ if(autoMode){clearTimeout(closingTimer);closingTimer=setTimeout(()=>{if(autoMode && current===spokenPages)openSlide(spokenPages+1)},5200)}
  if(chapter>=0 && railAvailable)openSlide(lengths.slice(0,chapter).reduce((sum,n)=>sum+n,0));
 });
 function recordPage(index,prior){
  syncPresenter(index,prior);
  current=index;
+ if(autoMode){requestedPage=null;queueMicrotask(followRecording)}
  sequenceEmphasis();
  try{history.replaceState(null,'','#slide-'+(index+1))}catch{}
  clearTimeout(warmTimer);
@@ -4663,6 +4736,7 @@ function presentChapter(entry){
  frame=entry.element;active=entry.k;staged=null;
  frame.contentDocument.documentElement.removeAttribute('data-staged');
  frame.inert=false;
+ enableManualNavigation(frame.contentDocument);
  frame.contentWindow.focus();
  if(previous){
   previous.inert=true;
@@ -4718,10 +4792,11 @@ window.addEventListener('message',async event=>{
  }
 });
 function fromHash(){return Number(location.hash.match(/^#slide-(\d+)$/)?.[1]||1)-1}
-window.addEventListener('hashchange',()=>openSlide(fromHash()));
+window.addEventListener('hashchange',()=>{setMode(false);openSlide(fromHash())});
 document.addEventListener('keydown',e=>{
  if(!['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Home','End'].includes(e.key))return;
- if(e.target===speakerVideo && e.key===' ')return;
+ if(e.target===speakerVideo || modeBar.contains(e.target))return;
+ if(autoMode)setMode(false);
  if(frame?.contentDocument?.querySelector('dialog[open]'))return;
  e.preventDefault();
  if(e.key==='Home')openSlide(0);
